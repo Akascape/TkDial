@@ -105,7 +105,13 @@ class ImageKnob(tk.Canvas):
             super().bind('<MouseWheel>', self.scroll_command)
             super().bind("<Button-4>", lambda e: self.scroll_command(-1))
             super().bind("<Button-5>", lambda e: self.scroll_command(1))
-            
+        
+        if self.command is not None:
+            try:
+                self.command(self.value)
+            except TypeError:
+                self.command()
+                
     def draw(self):
         while True:
             tkimage = ImageTk.PhotoImage(self.image.rotate(self.angle))
@@ -199,7 +205,10 @@ class ImageKnob(tk.Canvas):
             self.itemconfig(tagOrId='text', text=self.text+str(value), fill=self.text_color)
         
         if self.command is not None:
-            self.command()
+            try:
+                self.command(self.value)
+            except TypeError:
+                self.command()
         
     def get(self):
         """

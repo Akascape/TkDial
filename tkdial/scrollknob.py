@@ -122,7 +122,13 @@ class ScrollKnob(tk.Canvas):
             self.bind('<MouseWheel>', self.scroll_command)
             self.bind("<Button-4>", lambda e: self.scroll_command(-1))
             self.bind("<Button-5>", lambda e: self.scroll_command(1))
-            
+        
+        if self.command is not None:
+            try:
+                self.command(self.value)
+            except TypeError:
+                self.command()
+
     def scroll_command(self, event):
         """
         This function is used to change the value of the knob with mouse scroll
@@ -150,7 +156,10 @@ class ScrollKnob(tk.Canvas):
         self.set_text()
         
         if self.command is not None:
-            self.command()
+            try:
+                self.command(self.value)
+            except TypeError:
+                self.command()
             
     def set_text(self):
         """

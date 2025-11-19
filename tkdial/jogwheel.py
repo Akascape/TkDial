@@ -303,8 +303,10 @@ class Jogwheel(tk.Canvas):
         if self.text:
             self.itemconfig(tagOrId='text', text=self.text+str(value), fill=self.text_color)
         
-        if self.previous_angle!=0:
-            if self.command is not None:
+        if self.command is not None:
+            try:
+                self.command(self.value)
+            except TypeError:
                 self.command()
         
     def get(self):

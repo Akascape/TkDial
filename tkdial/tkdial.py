@@ -152,7 +152,13 @@ class Dial(tk.Canvas):
             super().bind('<MouseWheel>', self.scroll_command)
             super().bind("<Button-4>", lambda e: self.scroll_command(-1))
             super().bind("<Button-5>", lambda e: self.scroll_command(1))
-            
+        
+        if self.__command is not None:
+            try:
+                self.__command(self.value)
+            except TypeError:
+                self.__command()
+
     def scroll_command(self, event):
         """
         This function is used to change the value of the dial with mouse scroll
@@ -396,7 +402,10 @@ class Dial(tk.Canvas):
                     text=f"{self.__text_title}{int(self.value)}"
                 )
         if self.__command is not None:
-            self.__command()
+            try:
+                self.__command(self.value)
+            except TypeError:
+                self.__command()
             
     def __create_text(self) -> None:
         """
